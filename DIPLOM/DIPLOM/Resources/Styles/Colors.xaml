@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- FISHING SHOP — бирюзово-зелёная гамма -->
+
+    <Color x:Key="Primary">#1C1E24</Color>
+    <Color x:Key="PrimaryDark">#1C1E24</Color>
+    <Color x:Key="PrimaryDarkText">#0A0F0F</Color>
+    <Color x:Key="Secondary">#4AE54A</Color>
+    <Color x:Key="SecondaryDark">#2DB82D</Color>
+    <Color x:Key="SecondaryDarkText">#0A0F0F</Color>
+    <Color x:Key="Tertiary">#FF6B00</Color>
+
+    <Color x:Key="BgDark">#0A0F0F</Color>
+    <Color x:Key="BgCard">#0F1A1A</Color>
+    <Color x:Key="BgInput">#0D1F1F</Color>
+    <Color x:Key="Border">#1A3535</Color>
+
+    <Color x:Key="TextPrimary">#FFFFFF</Color>
+    <Color x:Key="TextSecondary">#7ABFBF</Color>
+    <Color x:Key="TextMuted">#2A5A5A</Color>
+
+    <Color x:Key="Danger">#FF4444</Color>
+    <Color x:Key="DangerBg">#2D1515</Color>
+
+    <Color x:Key="White">White</Color>
+    <Color x:Key="Black">Black</Color>
+
+    <!-- Кисти -->
+    <SolidColorBrush x:Key="PrimaryBrush"       Color="{StaticResource Primary}"/>
+    <SolidColorBrush x:Key="PrimaryDarkBrush"   Color="{StaticResource PrimaryDark}"/>
+    <SolidColorBrush x:Key="SecondaryBrush"     Color="{StaticResource Secondary}"/>
+    <SolidColorBrush x:Key="SecondaryDarkBrush" Color="{StaticResource SecondaryDark}"/>
+    <SolidColorBrush x:Key="TertiaryBrush"      Color="{StaticResource Tertiary}"/>
+
+    <SolidColorBrush x:Key="BgDarkBrush"        Color="{StaticResource BgDark}"/>
+    <SolidColorBrush x:Key="BgCardBrush"        Color="{StaticResource BgCard}"/>
+    <SolidColorBrush x:Key="BgInputBrush"       Color="{StaticResource BgInput}"/>
+    <SolidColorBrush x:Key="BorderBrush"        Color="{StaticResource Border}"/>
+
+    <SolidColorBrush x:Key="DangerBrush"        Color="{StaticResource Danger}"/>
+    <SolidColorBrush x:Key="DangerBgBrush"      Color="{StaticResource DangerBg}"/>
+
+    <SolidColorBrush x:Key="WhiteBrush"         Color="{StaticResource White}"/>
+    <SolidColorBrush x:Key="BlackBrush"         Color="{StaticResource Black}"/>
+
+    <!-- Градиент основной (бирюза → зелень) -->
+    <LinearGradientBrush x:Key="PrimaryGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#00D4C8" Offset="0"/>
+        <GradientStop Color="#4AE54A" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- Градиент обратный (зелень → бирюза) -->
+    <LinearGradientBrush x:Key="SecondaryGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#4AE54A" Offset="0"/>
+        <GradientStop Color="#00D4C8" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- Градиент фона страниц -->
+    <LinearGradientBrush x:Key="BgGradient" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#0A0F0F" Offset="0"/>
+        <GradientStop Color="#0D1F1F" Offset="1"/>
+    </LinearGradientBrush>
+
+</ResourceDictionary>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DIPLOM.ViewModels"
+             xmlns:models="clr-namespace:DIPLOM.Models"
+             x:Class="DIPLOM.Views.ProductReviewsPage"
+             x:DataType="vm:ProductReviewsViewModel"
+             Title="Отзывы покупателей"
+             BackgroundColor="{StaticResource AppBg}">
+
+    <Grid>
+        <!-- ОСНОВНОЙ КОНТЕНТ (Слой 0) -->
+        <Grid RowDefinitions="Auto, *">
+
+            <!-- Аккуратная рамка сверху -->
+            <Border Grid.Row="0" BackgroundColor="{StaticResource CardBg}" StrokeShape="RoundRectangle 12" Stroke="Transparent" Padding="16" Margin="16,16,16,10">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenStatsCommand}"/>
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto, *, Auto">
+                    <Label Grid.Column="0" Text="{Binding AverageRating, StringFormat='⭐ {0:F1}'}" FontSize="24" FontAttributes="Bold" TextColor="#FFD700" VerticalOptions="Center"/>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Margin="10,0">
+                        <Label Text="Общий рейтинг" FontSize="14" FontAttributes="Bold" TextColor="White"/>
+                        <Label Text="{Binding TotalReviews, StringFormat='На основе {0} оценок'}" FontSize="12" TextColor="{StaticResource MutedText}"/>
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" Text="➔" FontSize="20" TextColor="{StaticResource ActionOrange}" FontAttributes="Bold" VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- Список всех отзывов -->
+            <CollectionView Grid.Row="1" ItemsSource="{Binding ReviewsList}" Margin="16,0">
+                <CollectionView.EmptyView>
+                    <Label Text="Пока нет отзывов" TextColor="{StaticResource MutedText}" HorizontalOptions="Center" Margin="0,50"/>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Review">
+                        <Border BackgroundColor="{StaticResource CardBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="16" Margin="0,0,0,10">
+                            <VerticalStackLayout Spacing="6">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <Label Grid.Column="0" Text="{Binding UserName}" FontAttributes="Bold" FontSize="15" TextColor="White"/>
+                                    <Label Grid.Column="1" Text="{Binding Date, StringFormat='{0:dd MMM yyyy}'}" FontSize="12" TextColor="{StaticResource MutedText}"/>
+                                </Grid>
+                                <Label Text="{Binding Rating, StringFormat='⭐ {0:F1}'}" TextColor="#FFD700" FontSize="14" FontAttributes="Bold"/>
+                                <Label Text="{Binding Text}" TextColor="White" FontSize="14" LineHeight="1.3" Margin="0,4,0,0"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <!-- ОВЕРЛЕЙ ДЕТАЛЬНОЙ СТАТИСТИКИ (Слой 1, поверх всего) -->
+        <Grid BackgroundColor="#B3000000" IsVisible="{Binding IsStatsVisible}">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CloseStatsCommand}"/>
+            </Grid.GestureRecognizers>
+
+            <Border BackgroundColor="{StaticResource CardBg}" VerticalOptions="End" StrokeShape="RoundRectangle 24,24,0,0" Padding="20,20,20,40">
+                <VerticalStackLayout Spacing="15">
+
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Grid.Column="0" Text="Общий рейтинг" FontSize="20" FontAttributes="Bold" TextColor="White"/>
+                        <Button Grid.Column="1" Text="✕" FontSize="18" TextColor="{StaticResource MutedText}" BackgroundColor="Transparent" Padding="0" HeightRequest="30" Command="{Binding CloseStatsCommand}"/>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto, *" ColumnSpacing="20" Margin="0,10">
+                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                            <Label Text="{Binding AverageRating, StringFormat='{0:F1}'}" FontSize="48" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="из 5" FontSize="16" TextColor="{StaticResource MutedText}" HorizontalOptions="Center"/>
+                            <Label Text="{Binding TotalReviews, StringFormat='{0} оценок'}" FontSize="12" TextColor="{StaticResource MutedText}" HorizontalOptions="Center" Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+
+                        <!-- Полоски прогресса Ozon Style -->
+                        <VerticalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                            <Grid ColumnDefinitions="25, *, 25" ColumnSpacing="10">
+                                <Label Grid.Column="0" Text="5★" TextColor="White" VerticalOptions="Center"/>
+                                <ProgressBar Grid.Column="1" Progress="{Binding Prog5}" ProgressColor="#FFD700" BackgroundColor="{StaticResource InputBg}" HeightRequest="6" VerticalOptions="Center"/>
+                                <Label Grid.Column="2" Text="{Binding Count5}" TextColor="{StaticResource MutedText}" FontSize="12" VerticalOptions="Center" HorizontalOptions="End"/>
+                            </Grid>
+                            <!-- Повтори для 4, 3, 2, 1 -->
+                            <Grid ColumnDefinitions="25, *, 25" ColumnSpacing="10">
+                                <Label Grid.Column="0" Text="4★" TextColor="White" VerticalOptions="Center"/>
+                                <ProgressBar Grid.Column="1" Progress="{Binding Prog4}" ProgressColor="#FFD700" BackgroundColor="{StaticResource InputBg}" HeightRequest="6" VerticalOptions="Center"/>
+                                <Label Grid.Column="2" Text="{Binding Count4}" TextColor="{StaticResource MutedText}" FontSize="12" VerticalOptions="Center" HorizontalOptions="End"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="25, *, 25" ColumnSpacing="10">
+                                <Label Grid.Column="0" Text="3★" TextColor="White" VerticalOptions="Center"/>
+                                <ProgressBar Grid.Column="1" Progress="{Binding Prog3}" ProgressColor="#FFD700" BackgroundColor="{StaticResource InputBg}" HeightRequest="6" VerticalOptions="Center"/>
+                                <Label Grid.Column="2" Text="{Binding Count3}" TextColor="{StaticResource MutedText}" FontSize="12" VerticalOptions="Center" HorizontalOptions="End"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="25, *, 25" ColumnSpacing="10">
+                                <Label Grid.Column="0" Text="2★" TextColor="White" VerticalOptions="Center"/>
+                                <ProgressBar Grid.Column="1" Progress="{Binding Prog2}" ProgressColor="#FFD700" BackgroundColor="{StaticResource InputBg}" HeightRequest="6" VerticalOptions="Center"/>
+                                <Label Grid.Column="2" Text="{Binding Count2}" TextColor="{StaticResource MutedText}" FontSize="12" VerticalOptions="Center" HorizontalOptions="End"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="25, *, 25" ColumnSpacing="10">
+                                <Label Grid.Column="0" Text="1★" TextColor="White" VerticalOptions="Center"/>
+                                <ProgressBar Grid.Column="1" Progress="{Binding Prog1}" ProgressColor="#FFD700" BackgroundColor="{StaticResource InputBg}" HeightRequest="6" VerticalOptions="Center"/>
+                                <Label Grid.Column="2" Text="{Binding Count1}" TextColor="{StaticResource MutedText}" FontSize="12" VerticalOptions="Center" HorizontalOptions="End"/>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

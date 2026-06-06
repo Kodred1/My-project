@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DIPLOM.ViewModels"
+             xmlns:models="clr-namespace:DIPLOM.Models"
+             x:Class="DIPLOM.Views.FavoritesPage"
+             x:DataType="vm:FavoritesViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource AppBg}">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <!-- НАША НОВАЯ ПРЕМИАЛЬНАЯ ШАПКА -->
+        <Grid Grid.Row="0" Padding="20,15">
+            <Label Text="ИЗБРАННОЕ" FontFamily="System" FontAttributes="Bold" FontSize="18" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" CharacterSpacing="2"/>
+        </Grid>
+
+        <!-- СПИСОК (Привязан к FavoritesList) -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding FavoritesList}" Margin="0,0,0,16">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="15" Margin="0,150,0,0">
+                    <Label Text="💔" FontSize="64" HorizontalOptions="Center"/>
+                    <Label Text="В избранном пока пусто" TextColor="White" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    <Label Text="Отмечайте сердечком то, что понравилось" TextColor="{StaticResource MutedText}" FontSize="14" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <!-- 📢 ИСПРАВЛЕНО НА models:Product, чтобы работали цена и корзина -->
+                <DataTemplate x:DataType="models:Product">
+
+                    <Border Margin="16,6" Stroke="Transparent" StrokeShape="RoundRectangle 16">
+
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems Mode="Reveal" SwipeBehaviorOnInvoked="RemainOpen">
+
+                                    <!-- 1. МУСОРКА -->
+                                    <SwipeItemView>
+                                        <Button Text="🗑" TextColor="White" FontSize="28" CornerRadius="0" WidthRequest="70" Padding="0" BorderWidth="0"
+                                                BackgroundColor="{StaticResource DangerRed}"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FavoritesViewModel}}, Path=RemoveFavoriteCommand}" 
+                                                CommandParameter="{Binding .}" />
+                                    </SwipeItemView>
+
+                                    <!-- 2. УМНАЯ ПАНЕЛЬ КОРЗИНЫ -->
+                                    <SwipeItemView>
+                                        <Grid WidthRequest="70" BackgroundColor="{StaticResource InputBg}">
+                                            <Grid.Triggers>
+                                                <DataTrigger TargetType="Grid" Binding="{Binding IsInCart}" Value="True">
+                                                    <Setter Property="BackgroundColor" Value="#3D2612" />
+                                                </DataTrigger>
+                                            </Grid.Triggers>
+
+                                            <Button Text="🛒" FontSize="28" CornerRadius="0" BackgroundColor="Transparent" TextColor="#8E8E93"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FavoritesViewModel}}, Path=AddToCartCommand}" 
+                                                    CommandParameter="{Binding .}">
+                                                <Button.Triggers>
+                                                    <DataTrigger TargetType="Button" Binding="{Binding IsInCart}" Value="True">
+                                                        <Setter Property="IsVisible" Value="False" />
+                                                    </DataTrigger>
+                                                </Button.Triggers>
+                                            </Button>
+
+                                            <Grid RowDefinitions="*, *, *" IsVisible="False">
+                                                <Grid.Triggers>
+                                                    <DataTrigger TargetType="Grid" Binding="{Binding IsInCart}" Value="True">
+                                                        <Setter Property="IsVisible" Value="True" />
+                                                    </DataTrigger>
+                                                </Grid.Triggers>
+
+                                                <Button Grid.Row="0" Text="+" TextColor="{StaticResource ActionOrange}" FontSize="24" FontAttributes="Bold" BackgroundColor="Transparent" Padding="0" Margin="0" VerticalOptions="End"
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FavoritesViewModel}}, Path=IncreaseCartCommand}"
+                                                        CommandParameter="{Binding .}"/>
+
+                                                <Label Grid.Row="1" Text="{Binding CartCount}" TextColor="White" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                                                <Button Grid.Row="2" Text="—" TextColor="{StaticResource ActionOrange}" FontSize="18" FontAttributes="Bold" BackgroundColor="Transparent" Padding="0" Margin="0" VerticalOptions="Start"
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FavoritesViewModel}}, Path=DecreaseCartCommand}"
+                                                        CommandParameter="{Binding .}"/>
+                                            </Grid>
+                                        </Grid>
+                                    </SwipeItemView>
+
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <!-- КАРТОЧКА ТОВАРА -->
+                            <Grid BackgroundColor="{StaticResource CardBg}" Padding="12" ColumnDefinitions="80, *" ColumnSpacing="12">
+                                <Border Grid.Column="0" StrokeShape="RoundRectangle 8" Stroke="Transparent" HeightRequest="80" WidthRequest="80">
+                                    <Image Source="{Binding Image}" Aspect="AspectFill" HeightRequest="80" WidthRequest="80"/>
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="6">
+                                    <Label Text="{Binding Name}" TextColor="White" FontSize="14" FontAttributes="Bold" LineBreakMode="TailTruncation" MaxLines="2"/>
+                                    <Label Text="{Binding Price, StringFormat='{0:N0} ₽'}" TextColor="{StaticResource PrimaryAccent}" FontSize="16" FontAttributes="Bold"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </SwipeView>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

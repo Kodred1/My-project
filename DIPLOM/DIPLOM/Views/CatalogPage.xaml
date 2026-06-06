@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DIPLOM.ViewModels"
+             xmlns:models="clr-namespace:DIPLOM.Models"
+             x:Class="DIPLOM.Views.CatalogPage"
+             x:DataType="vm:CatalogViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightAppBg}, Dark={StaticResource DarkAppBg}}">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *">
+
+        <!-- 1. ШАПКА -->
+        <Grid Grid.Row="0" Padding="20, 20, 20, 10">
+            <Label Text="КАТАЛОГ" FontFamily="System" FontAttributes="Bold" FontSize="22" 
+                   TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" 
+                   HorizontalOptions="Center" CharacterSpacing="2"/>
+        </Grid>
+
+        <!-- 2. ПОИСКОВИК (Без черной полосы) -->
+        <Border Grid.Row="1" BackgroundColor="{AppThemeBinding Light={StaticResource LightInputBg}, Dark={StaticResource DarkInputBg}}" 
+                Stroke="Transparent" StrokeShape="RoundRectangle 24" Margin="16,0,16,16" HeightRequest="48">
+            <Grid ColumnDefinitions="48, *, 16">
+                <Path Grid.Column="0" Data="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" 
+                      Fill="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" 
+                      HorizontalOptions="Center" VerticalOptions="Center" HeightRequest="18" WidthRequest="18" Aspect="Uniform"/>
+
+                <Entry Grid.Column="1" Text="{Binding SearchText}" Placeholder="Поиск по снастям..." 
+                       PlaceholderColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" 
+                       TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" 
+                       VerticalOptions="Center" BackgroundColor="Transparent"/>
+            </Grid>
+        </Border>
+
+        <!-- 3. ВКЛАДКИ КАТЕГОРИЙ (С железобетонной оранжевой обводкой) -->
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Categories}" SelectionMode="Single" SelectedItem="{Binding SelectedCategory}" HeightRequest="44" Margin="8,0,8,4">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="8"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <!-- Grid управляет состоянием, чтобы обойти баги Android -->
+                    <Grid Padding="2,4">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+                                <VisualState Name="Normal">
+                                    <VisualState.Setters>
+                                        <!-- Убиваем серый фон Android -->
+                                        <Setter Property="BackgroundColor" Value="Transparent" />
+                                        <!-- Обводка прозрачная -->
+                                        <Setter TargetName="CatBorder" Property="Border.Stroke" Value="Transparent" />
+                                        <!-- Текст серый -->
+                                        <Setter TargetName="CatLabel" Property="Label.TextColor" Value="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="Transparent" />
+                                        <!-- Врубаем ОРАНЖЕВУЮ обводку -->
+                                        <Setter TargetName="CatBorder" Property="Border.Stroke" Value="{StaticResource ActionOrange}" />
+                                        <!-- Текст делаем ярким -->
+                                        <Setter TargetName="CatLabel" Property="Label.TextColor" Value="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Border x:Name="CatBorder"
+                                Padding="16,6" 
+                                StrokeShape="RoundRectangle 16" 
+                                BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBg}, Dark={StaticResource DarkCardBg}}"
+                                StrokeThickness="2"
+                                Stroke="Transparent">
+
+                            <Label x:Name="CatLabel"
+                                   Text="{Binding .}" 
+                                   FontSize="13" 
+                                   FontAttributes="Bold" 
+                                   HorizontalOptions="Center" 
+                                   VerticalOptions="Center"
+                                   TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}"/>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- 4. КАРТОЧКИ ТОВАРОВ В 2 КОЛОНКИ С ПЛАВНЫМ НАЖАТИЕМ -->
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Products}" Margin="12,10,12,0">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="8" VerticalItemSpacing="8"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Product">
+
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBg}, Dark={StaticResource DarkCardBg}}" 
+                            Stroke="Transparent" StrokeShape="RoundRectangle 16" Padding="0">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.GoToDetailsCommand}" CommandParameter="{Binding .}"/>
+                        </Border.GestureRecognizers>
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+                                <VisualState Name="Normal" />
+                                <VisualState Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Property="Scale" Value="0.95" />
+                                        <Setter Property="Opacity" Value="0.8" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Grid RowDefinitions="140, Auto, Auto, Auto" Padding="8">
+
+                            <Border Grid.Row="0" StrokeShape="RoundRectangle 12" Stroke="Transparent" BackgroundColor="{AppThemeBinding Light={StaticResource LightInputBg}, Dark={StaticResource DarkInputBg}}">
+                                <Image Source="{Binding Image}" Aspect="AspectFill" HeightRequest="140"/>
+                            </Border>
+
+                            <!-- Кнопка Избранного (Пустое по умолчанию, красное при добавлении) -->
+                            <ImageButton Grid.Row="0" HorizontalOptions="End" VerticalOptions="Start" Margin="4" 
+                                         HeightRequest="32" WidthRequest="32" BackgroundColor="#80000000" CornerRadius="16" Padding="6"
+                                         Source="izbranoe_krasnoe.svg"
+                                         Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.AddToFavoriteCommand}" CommandParameter="{Binding .}">
+                                <ImageButton.Triggers>
+                                    <DataTrigger TargetType="ImageButton" Binding="{Binding IsFavorite}" Value="True">
+                                        <Setter Property="Source" Value="izbranoe.svg" />
+                                    </DataTrigger>
+                                </ImageButton.Triggers>
+                            </ImageButton>
+
+                            <Label Grid.Row="1" Text="{Binding Name}" 
+                                   TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" 
+                                   FontSize="13" FontAttributes="Bold" LineBreakMode="TailTruncation" MaxLines="2" Margin="4,8,4,4" HeightRequest="36" VerticalTextAlignment="Start"/>
+
+                            <Grid Grid.Row="2" ColumnDefinitions="*, Auto" Margin="4,0,4,8">
+                                <Label Grid.Column="0" Text="{Binding Price, StringFormat='{0:N0} ₽'}" TextColor="{StaticResource PrimaryAccent}" FontSize="15" FontAttributes="Bold" VerticalOptions="Center"/>
+                                <HorizontalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Path Data="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" Fill="#FFD700" VerticalOptions="Center" HeightRequest="10" WidthRequest="10" Aspect="Uniform"/>
+                                    <Label Text="{Binding Rating, StringFormat='{0:F1}'}" TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" FontSize="11" FontAttributes="Bold" VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                            </Grid>
+
+                            <Grid Grid.Row="3" Margin="0,0,0,4">
+                                <Button Text="В корзину" BackgroundColor="{StaticResource ActionOrange}" TextColor="White" 
+                                        CornerRadius="10" HeightRequest="36" FontSize="12" FontAttributes="Bold" Padding="0"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.AddToCartCommand}" CommandParameter="{Binding .}">
+                                    <Button.Triggers>
+                                        <DataTrigger TargetType="Button" Binding="{Binding IsInCart}" Value="True">
+                                            <Setter Property="IsVisible" Value="False" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+
+                                <Border BackgroundColor="{StaticResource ActionOrange}" Stroke="Transparent" StrokeShape="RoundRectangle 10" HeightRequest="36" IsVisible="False" Padding="0">
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding IsInCart}" Value="True">
+                                            <Setter Property="IsVisible" Value="True" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Grid ColumnDefinitions="36, *, 36">
+                                        <Button Grid.Column="0" Text="—" BackgroundColor="Transparent" TextColor="White" FontSize="14" FontAttributes="Bold" Padding="0"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DecreaseCartCommand}" CommandParameter="{Binding .}"/>
+
+                                        <Label Grid.Column="1" Text="{Binding CartCount}" TextColor="White" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                                        <ImageButton Grid.Column="2" Source="add.svg" BackgroundColor="Transparent" Padding="8"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IncreaseCartCommand}" CommandParameter="{Binding .}"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

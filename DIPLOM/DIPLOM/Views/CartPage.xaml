@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DIPLOM.ViewModels"
+             xmlns:models="clr-namespace:DIPLOM.Models"
+             x:Class="DIPLOM.Views.CartPage"
+             x:DataType="vm:CartViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightAppBg}, Dark={StaticResource DarkAppBg}}">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <!-- 1. ШАПКА -->
+        <Grid Grid.Row="0" Padding="20,15">
+            <Label Text="КОРЗИНА" FontFamily="System" FontAttributes="Bold" FontSize="18" 
+                   TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" 
+                   HorizontalOptions="Center" VerticalOptions="Center" CharacterSpacing="2"/>
+        </Grid>
+
+        <!-- 2. СПИСОК ТОВАРОВ -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding CartItems}" Margin="16,0,16,0">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="15" Margin="0,150,0,0">
+                    <Label Text="🛒" FontSize="64" HorizontalOptions="Center"/>
+                    <Label Text="Ваша корзина пуста" TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    <Label Text="Самое время найти что-то особенное" TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" FontSize="14" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:CartItem">
+                    <SwipeView Margin="0,0,0,12">
+
+                        <!-- Меню по свайпу влево -->
+                        <SwipeView.RightItems>
+                            <SwipeItems Mode="Reveal" SwipeBehaviorOnInvoked="RemainOpen">
+                                <!-- Кнопка Удалить -->
+                                <SwipeItemView>
+                                    <Grid WidthRequest="70" BackgroundColor="{StaticResource DangerRed}">
+                                        <ImageButton Source="delete.svg" BackgroundColor="Transparent" Padding="22" 
+                                                     Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CartViewModel}}, Path=RemoveItemCommand}" 
+                                                     CommandParameter="{Binding .}" />
+                                    </Grid>
+                                </SwipeItemView>
+                                <!-- Кнопка Избранное -->
+                                <SwipeItemView>
+                                    <Grid WidthRequest="70" BackgroundColor="{AppThemeBinding Light={StaticResource LightInputBg}, Dark={StaticResource DarkInputBg}}">
+                                        <ImageButton BackgroundColor="Transparent" Padding="20" 
+                                                     Source="izbranoe.svg"
+                                                     Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CartViewModel}}, Path=ToggleFavoriteCommand}" 
+                                                     CommandParameter="{Binding .}">
+                                            <ImageButton.Triggers>
+                                                <DataTrigger TargetType="ImageButton" Binding="{Binding Product.IsFavorite}" Value="True">
+                                                    <Setter Property="Source" Value="izbranoe_krasnoe.svg" />
+                                                </DataTrigger>
+                                            </ImageButton.Triggers>
+                                        </ImageButton>
+                                    </Grid>
+                                </SwipeItemView>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <!-- КАРТОЧКА ТОВАРА -->
+                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBg}, Dark={StaticResource DarkCardBg}}" 
+                                Stroke="{AppThemeBinding Light=#D4D4D4, Dark=#333333}" StrokeThickness="1.5"
+                                StrokeShape="RoundRectangle 16" Padding="12">
+                            <Grid ColumnDefinitions="80, *, Auto" ColumnSpacing="12">
+
+                                <!-- Картинка -->
+                                <Border Grid.Column="0" StrokeShape="RoundRectangle 8" Stroke="Transparent" BackgroundColor="{AppThemeBinding Light={StaticResource LightInputBg}, Dark={StaticResource DarkInputBg}}">
+                                    <Image Source="{Binding Product.Image}" Aspect="AspectFill" HeightRequest="80" WidthRequest="80"/>
+                                </Border>
+
+                                <!-- Описание -->
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                    <Label Text="{Binding Product.Name}" TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" FontSize="14" FontAttributes="Bold" LineBreakMode="TailTruncation" MaxLines="2"/>
+                                    <Label Text="{Binding Product.Price, StringFormat='{0:N0} ₽'}" TextColor="{StaticResource PrimaryAccent}" FontSize="16" FontAttributes="Bold"/>
+                                </VerticalStackLayout>
+
+                                <!-- Управление количеством -->
+                                <Border Grid.Column="2" BackgroundColor="{AppThemeBinding Light={StaticResource LightInputBg}, Dark={StaticResource DarkInputBg}}" Stroke="Transparent" StrokeShape="RoundRectangle 10" VerticalOptions="Center" Padding="4,0">
+                                    <HorizontalStackLayout VerticalOptions="Center">
+                                        <Button Text="—" BackgroundColor="Transparent" TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" FontSize="18" FontAttributes="Bold" Padding="8,0" HeightRequest="36" 
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CartViewModel}}, Path=DecreaseQtyCommand}" CommandParameter="{Binding .}"/>
+
+                                        <Label Text="{Binding Count}" TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" FontSize="16" FontAttributes="Bold" VerticalOptions="Center" Margin="5,0"/>
+
+                                        <ImageButton Source="add.svg" BackgroundColor="Transparent" Padding="10" HeightRequest="36" WidthRequest="36" 
+                                                     Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CartViewModel}}, Path=IncreaseQtyCommand}" CommandParameter="{Binding .}"/>
+                                    </HorizontalStackLayout>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- 3. ПЛАВАЮЩИЙ ПОДВАЛ КОРЗИНЫ (Единый стиль) -->
+        <Border Grid.Row="2" BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBg}, Dark={StaticResource DarkCardBg}}" 
+                Stroke="{AppThemeBinding Light=#D4D4D4, Dark=#333333}" StrokeThickness="1.5"
+                StrokeShape="RoundRectangle 24" Margin="7,7,7,7" Padding="12" IsVisible="{Binding HasItems}">
+            <Grid ColumnDefinitions="*, Auto">
+
+                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Margin="10,0,0,0">
+                    <Label Text="Итого:" TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" FontSize="14"/>
+                    <Label Text="{Binding TotalPrice, StringFormat='{0:N0} ₽'}" TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" FontSize="22" FontAttributes="Bold"/>
+                </VerticalStackLayout>
+
+                <Button Grid.Column="1" Text="ОФОРМИТЬ" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CartViewModel}}, Path=GoToCheckoutCommand}" 
+                        BackgroundColor="{StaticResource ActionOrange}" TextColor="White" FontAttributes="Bold" FontSize="16"
+                        CornerRadius="16" HeightRequest="54" Padding="20,0"/>
+            </Grid>
+        </Border>
+
+    </Grid>
+</ContentPage>

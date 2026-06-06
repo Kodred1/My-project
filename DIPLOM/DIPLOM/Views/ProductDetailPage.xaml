@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DIPLOM.ViewModels"
+             x:Class="DIPLOM.Views.ProductDetailPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light={StaticResource LightAppBg}, Dark={StaticResource DarkAppBg}}">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <!-- 1. ШАПКА С ИКОНКОЙ ARROW_BACK -->
+        <Grid Grid.Row="0" Padding="20,15" ColumnDefinitions="Auto, *">
+            <Image Grid.Column="0" Source="arrow_back_black.png" HeightRequest="24" WidthRequest="24" VerticalOptions="Center">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="GoBack_Tapped" />
+                </Image.GestureRecognizers>
+            </Image>
+
+            <Label Grid.Column="1" Text="О ТОВАРЕ" FontFamily="System" FontAttributes="Bold" FontSize="18" 
+                   TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" 
+                   HorizontalOptions="Center" VerticalOptions="Center" CharacterSpacing="2" Margin="-24,0,0,0"/>
+        </Grid>
+
+        <!-- 2. ОСНОВНОЙ КОНТЕНТ -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="0" Padding="0,0,0,10">
+
+                <!-- Главное фото: Отступы по бокам выровнены с плавающим подвалом -->
+                <Border Margin="7,0,7,0" Stroke="Transparent" StrokeShape="RoundRectangle 7,7,7,7" BackgroundColor="{AppThemeBinding Light={StaticResource LightInputBg}, Dark={StaticResource DarkInputBg}}">
+                    <Image Source="{Binding Product.Image}" HeightRequest="400" Aspect="AspectFill"/>
+                </Border>
+
+                <VerticalStackLayout Padding="14,20" Spacing="16">
+
+                    <!-- Цена и Название -->
+                    <VerticalStackLayout Spacing="4" Margin="4,0">
+                        <Label Text="{Binding Product.Price, StringFormat='{0:N0} ₽'}" FontSize="32" FontAttributes="Bold" TextColor="{StaticResource PrimaryAccent}"/>
+                        <Label Text="{Binding Product.Name}" FontSize="22" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" LineHeight="1.2"/>
+                    </VerticalStackLayout>
+
+                    <!-- Плашки Отзывы и Вопросы -->
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+
+                        <!-- Отзывы -->
+                        <Border Grid.Column="0" BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBg}, Dark={StaticResource DarkCardBg}}" 
+                                Stroke="{AppThemeBinding Light=#D4D4D4, Dark=#333333}" StrokeThickness="1.5"
+                                StrokeShape="RoundRectangle 16" Padding="12,16">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding GoToReviewsCommand}"/>
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="6">
+                                <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+                                    <Path Data="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" Fill="#FFD700" VerticalOptions="Center" HeightRequest="16" WidthRequest="16" Aspect="Uniform"/>
+                                    <Label Text="{Binding Product.Rating, StringFormat='{0:F1}'}" TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}" FontAttributes="Bold" FontSize="18" VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding Product.ReviewsCount, StringFormat='{0} отзывов'}" TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" FontSize="13" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Вопросы -->
+                        <Border Grid.Column="1" BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBg}, Dark={StaticResource DarkCardBg}}" 
+                                Stroke="{AppThemeBinding Light=#D4D4D4, Dark=#333333}" StrokeThickness="1.5"
+                                StrokeShape="RoundRectangle 16" Padding="12,16">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding GoToQuestionsCommand}"/>
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="6">
+                                <Label Text="💬 Вопросы" TextColor="{StaticResource PrimaryAccent}" FontAttributes="Bold" FontSize="16" HorizontalOptions="Center"/>
+                                <Label Text="Задать вопрос" TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" FontSize="13" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <!-- Описание в виде карточки (стиль идентичен подвалу) -->
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBg}, Dark={StaticResource DarkCardBg}}" 
+                            Stroke="{AppThemeBinding Light=#D4D4D4, Dark=#333333}" StrokeThickness="1.5"
+                            StrokeShape="RoundRectangle 16" Padding="16,16">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Описание" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource LightText}, Dark={StaticResource DarkText}}"/>
+                            <Label Text="{Binding Product.Description}" FontSize="15" TextColor="{AppThemeBinding Light={StaticResource LightMutedText}, Dark={StaticResource DarkMutedText}}" LineHeight="1.4"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- 3. ПЛАВАЮЩИЙ ПОДВАЛ (Твой дизайн) -->
+        <Border Grid.Row="2" BackgroundColor="{AppThemeBinding Light={StaticResource LightCardBg}, Dark={StaticResource DarkCardBg}}" 
+                Stroke="{AppThemeBinding Light=#D4D4D4, Dark=#333333}" StrokeThickness="1.5"
+                StrokeShape="RoundRectangle 24" Margin="7,7,7,7" Padding="12">
+            <Grid ColumnDefinitions="*,60" ColumnSpacing="12">
+
+                <Grid Grid.Column="0">
+                    <Button Text="В корзину" BackgroundColor="{StaticResource ActionOrange}" TextColor="White" FontAttributes="Bold" FontSize="16" HeightRequest="54" CornerRadius="16" Command="{Binding AddToCartCommand}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding IsInCart}" Value="True">
+                                <Setter Property="IsVisible" Value="False" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                    <Border BackgroundColor="{StaticResource ActionOrange}" Stroke="Transparent" StrokeShape="RoundRectangle 16" HeightRequest="54" IsVisible="False">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding IsInCart}" Value="True">
+                                <Setter Property="IsVisible" Value="True" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Grid ColumnDefinitions="60, *, 60">
+                            <Button Grid.Column="0" Text="—" BackgroundColor="Transparent" TextColor="White" FontSize="20" FontAttributes="Bold" Command="{Binding DecreaseCartCommand}"/>
+                            <Label Grid.Column="1" Text="{Binding CartCount}" TextColor="White" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <ImageButton Grid.Column="2" Source="add.svg" BackgroundColor="Transparent" Padding="14" Command="{Binding IncreaseCartCommand}"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!-- Кнопка избранного -->
+                <Border Grid.Column="1" Stroke="{AppThemeBinding Light={StaticResource LightInputBg}, Dark={StaticResource DarkInputBg}}" StrokeThickness="2" BackgroundColor="Transparent" StrokeShape="RoundRectangle 16" HeightRequest="54" WidthRequest="54" Padding="0">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding IsFavorite}" Value="True">
+                            <Setter Property="Stroke" Value="{StaticResource ActionOrange}" />
+                        </DataTrigger>
+                    </Border.Triggers>
+
+                    <ImageButton BackgroundColor="Transparent" Padding="14" 
+                                 Source="izbranoe_krasnoe.svg"
+                                 Command="{Binding ToggleFavoriteCommand}">
+                        <ImageButton.Triggers>
+                            <DataTrigger TargetType="ImageButton" Binding="{Binding IsFavorite}" Value="True">
+                                <Setter Property="Source" Value="izbranoe.svg" />
+                            </DataTrigger>
+                        </ImageButton.Triggers>
+                    </ImageButton>
+                </Border>
+
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

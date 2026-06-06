@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DIPLOM.Views.MyReviewsPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource AppBg}">
+
+    <Grid RowDefinitions="Auto, Auto, *">
+
+        <!-- ШАПКА С КНОПКОЙ НАЗАД -->
+        <Grid Grid.Row="0" Padding="16, 10, 20, 10" ColumnDefinitions="Auto, *">
+            <Border Grid.Column="0" WidthRequest="44" HeightRequest="44" StrokeShape="RoundRectangle 22" BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" VerticalOptions="Center">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="GoBack_Clicked" />
+                </Border.GestureRecognizers>
+                <Label Text="❮" FontSize="20" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" Margin="0,0,2,0"/>
+            </Border>
+            <Label Grid.Column="1" Text="МОИ ОТЗЫВЫ" FontFamily="System" FontAttributes="Bold" FontSize="18" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" CharacterSpacing="2" Margin="-44,0,0,0"/>
+        </Grid>
+
+        <!-- 📢 РАБОЧИЕ ПЕРЕКЛЮЧАТЕЛИ ВЛАДОК -->
+        <Border Grid.Row="1" BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Margin="16,0,16,16" HeightRequest="46" Padding="2">
+            <Grid ColumnDefinitions="*, *">
+
+                <!-- Вкладка 1: Ждут отзыва -->
+                <Border x:Name="PendingTabBorder" Grid.Column="0" BackgroundColor="{StaticResource PrimaryAccent}" Stroke="Transparent" StrokeShape="RoundRectangle 10">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnPendingTabTapped" />
+                    </Border.GestureRecognizers>
+                    <Label x:Name="PendingTabLabel" Text="Ждут отзыва" TextColor="#1C1E24" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Border>
+
+                <!-- Вкладка 2: Мои отзывы -->
+                <Border x:Name="CompletedTabBorder" Grid.Column="1" BackgroundColor="Transparent" Stroke="Transparent" StrokeShape="RoundRectangle 10">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCompletedTabTapped" />
+                    </Border.GestureRecognizers>
+                    <Label x:Name="CompletedTabLabel" Text="Мои отзывы" TextColor="{StaticResource MutedText}" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Border>
+
+            </Grid>
+        </Border>
+
+        <!-- 📢 КОНТЕНТ ВКЛАДОК (Скрывается/Показывается при клике) -->
+        <Grid Grid.Row="2">
+
+            <!-- Контент 1: Товары, которые ждут отзыва -->
+            <VerticalStackLayout x:Name="PendingContent" VerticalOptions="Center" HorizontalOptions="Center" Spacing="12" IsVisible="True">
+                <Label Text="Все товары оценены. Спасибо!" TextColor="{StaticResource MutedText}" FontSize="15" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Контент 2: Уже написанные отзывы -->
+            <VerticalStackLayout x:Name="CompletedContent" VerticalOptions="Center" HorizontalOptions="Center" Spacing="12" IsVisible="False">
+                <Label Text="У вас пока нет написанных отзывов" TextColor="{StaticResource MutedText}" FontSize="15" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+        </Grid>
+    </Grid>
+</ContentPage>

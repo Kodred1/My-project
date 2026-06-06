@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DIPLOM.App">
+
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <Color x:Key="AppBg">#1C1E24</Color>
+            <Color x:Key="CardBg">#252830</Color>
+            <Color x:Key="InputBg">#2D313A</Color>
+            <Color x:Key="MutedText">#8A99A8</Color>
+
+            <Color x:Key="PrimaryAccent">#73A5A5</Color>
+            <Color x:Key="ActionOrange">#B8735C</Color>
+            <Color x:Key="DangerRed">#B85C5C</Color>
+
+            <Color x:Key="DarkAppBg">#121212</Color>
+            <Color x:Key="DarkCardBg">#1E1E1E</Color>
+            <Color x:Key="DarkInputBg">#2A2A2A</Color>
+            <Color x:Key="DarkText">#FFFFFF</Color>
+            <Color x:Key="DarkMutedText">#888888</Color>
+
+            <Color x:Key="LightAppBg">#F5F5F7</Color>
+            <Color x:Key="LightCardBg">#FFFFFF</Color>
+            <Color x:Key="LightInputBg">#E8EAED</Color>
+            <Color x:Key="LightText">#111111</Color>
+            <Color x:Key="LightMutedText">#7A7A7A</Color>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

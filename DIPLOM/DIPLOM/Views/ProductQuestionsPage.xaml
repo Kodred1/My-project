@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DIPLOM.ViewModels"
+             xmlns:models="clr-namespace:DIPLOM.Models"
+             x:Class="DIPLOM.Views.ProductQuestionsPage"
+             x:DataType="vm:ProductQuestionsViewModel"
+             Title="Вопросы о товаре"
+             BackgroundColor="{StaticResource AppBg}">
+
+    <Grid>
+        <!-- ОСНОВНОЙ СПИСОК ВОПРОСОВ -->
+        <Grid RowDefinitions="Auto, *">
+
+            <Button Grid.Row="0" Text="Задать вопрос" BackgroundColor="{StaticResource ActionOrange}" TextColor="White" FontAttributes="Bold" CornerRadius="12" HeightRequest="50" Margin="16" Command="{Binding OpenAskCommand}"/>
+
+            <CollectionView Grid.Row="1" ItemsSource="{Binding QuestionsList}" Margin="16,0">
+                <CollectionView.EmptyView>
+                    <Label Text="Пока нет вопросов. Будьте первым!" TextColor="{StaticResource MutedText}" HorizontalOptions="Center" Margin="0,40"/>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Question">
+
+                        <Border BackgroundColor="{StaticResource CardBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="16" Margin="0,0,0,15">
+                            <VerticalStackLayout Spacing="8">
+
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <Label Grid.Column="0" Text="{Binding UserName}" FontAttributes="Bold" FontSize="14" TextColor="White"/>
+                                    <Label Grid.Column="1" Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}" FontSize="12" TextColor="{StaticResource MutedText}"/>
+                                </Grid>
+
+                                <Label Text="{Binding Text}" TextColor="White" FontSize="15" LineHeight="1.3"/>
+
+                                <!-- Ответ Админа -->
+                                <Border BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 8" Padding="12" Margin="10,10,0,0" IsVisible="{Binding HasAnswer}">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Grid ColumnDefinitions="Auto, *">
+                                            <Label Grid.Column="0" Text="🎧 Представитель бренда" TextColor="#00D4C8" FontAttributes="Bold" FontSize="12" Margin="0,0,10,0"/>
+                                            <Label Grid.Column="1" Text="{Binding AnswerDate, StringFormat='{0:dd.MM.yyyy}'}" TextColor="{StaticResource MutedText}" FontSize="11" HorizontalOptions="End"/>
+                                        </Grid>
+                                        <Label Text="{Binding AnswerText}" TextColor="White" FontSize="14" LineHeight="1.3"/>
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <!-- НОВЫЕ АККУРАТНЫЕ КНОПКИ РЕАКЦИЙ С ЭСТЕТИЧНЫМИ ЦВЕТАМИ -->
+                                <HorizontalStackLayout Spacing="10" Margin="0,12,0,0">
+
+                                    <!-- Кнопка ЛАЙК -->
+                                    <Border StrokeShape="RoundRectangle 8" Padding="12,6" Stroke="Transparent">
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding UserVote}" Value="0">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource InputBg}" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Border" Binding="{Binding UserVote}" Value="1">
+                                                <Setter Property="BackgroundColor" Value="#284E36" />
+                                                <!-- Приглушенный изумрудный -->
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Border" Binding="{Binding UserVote}" Value="-1">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource InputBg}" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProductQuestionsViewModel}}, Path=VoteCommand}" CommandParameter="{Binding .}"/>
+                                        </Border.GestureRecognizers>
+
+                                        <HorizontalStackLayout Spacing="6">
+                                            <Label Text="👍" VerticalOptions="Center" FontSize="14"/>
+                                            <Label Text="{Binding Likes}" TextColor="White" VerticalOptions="Center" FontSize="13" FontAttributes="Bold"/>
+                                        </HorizontalStackLayout>
+                                    </Border>
+
+                                    <!-- Кнопка ДИЗЛАЙК -->
+                                    <Border StrokeShape="RoundRectangle 8" Padding="12,6" Stroke="Transparent">
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding UserVote}" Value="0">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource InputBg}" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Border" Binding="{Binding UserVote}" Value="-1">
+                                                <Setter Property="BackgroundColor" Value="#5C2B2B" />
+                                                <!-- Приглушенный бордовый -->
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Border" Binding="{Binding UserVote}" Value="1">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource InputBg}" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProductQuestionsViewModel}}, Path=VoteDownCommand}" CommandParameter="{Binding .}"/>
+                                        </Border.GestureRecognizers>
+
+                                        <HorizontalStackLayout Spacing="6">
+                                            <Label Text="👎" VerticalOptions="Center" FontSize="14"/>
+                                            <Label Text="{Binding Dislikes}" TextColor="White" VerticalOptions="Center" FontSize="13" FontAttributes="Bold"/>
+                                        </HorizontalStackLayout>
+                                    </Border>
+
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <!-- ВСПЛЫВАЮЩАЯ ФОРМА "ЗАДАТЬ ВОПРОС" -->
+        <Grid BackgroundColor="#CC000000" IsVisible="{Binding IsAskVisible}">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CloseAskCommand}"/>
+            </Grid.GestureRecognizers>
+
+            <Border BackgroundColor="{StaticResource CardBg}" VerticalOptions="End" StrokeShape="RoundRectangle 24,24,0,0" Padding="20,20,20,40">
+                <VerticalStackLayout Spacing="15">
+
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Grid.Column="0" Text="Новый вопрос" FontSize="20" FontAttributes="Bold" TextColor="White"/>
+                        <Button Grid.Column="1" Text="✕" FontSize="18" TextColor="{StaticResource MutedText}" BackgroundColor="Transparent" Padding="0" HeightRequest="30" Command="{Binding CloseAskCommand}"/>
+                    </Grid>
+
+                    <Label Text="Напишите всё, что вас интересует о товаре. Мы ответим максимально быстро!" TextColor="{StaticResource MutedText}" FontSize="13"/>
+
+                    <Border BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="12">
+                        <Editor Text="{Binding NewQuestionText}" Placeholder="Например: Какая длина ручки?" PlaceholderColor="{StaticResource MutedText}" TextColor="White" HeightRequest="120" BackgroundColor="Transparent"/>
+                    </Border>
+
+                    <Button Text="Отправить вопрос" Command="{Binding SubmitQuestionCommand}" BackgroundColor="{StaticResource ActionOrange}" TextColor="White" FontAttributes="Bold" HeightRequest="50" CornerRadius="12" Margin="0,10,0,0"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentPage>

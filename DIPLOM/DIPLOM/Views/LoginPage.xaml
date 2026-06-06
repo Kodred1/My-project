@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DIPLOM.ViewModels"
+             x:Class="DIPLOM.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource AppBg}">
+
+    <Grid>
+        <ScrollView VerticalOptions="Center">
+            <VerticalStackLayout Padding="24" Spacing="32">
+
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center" Margin="0,0,0,20">
+                    <Label Text="FISHING SHOP" FontFamily="System" FontAttributes="Bold" FontSize="32" TextColor="White" HorizontalOptions="Center" CharacterSpacing="3"/>
+                    <Label Text="Рыболовные приманки ручной работы" TextColor="{StaticResource PrimaryAccent}" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <Border BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" HeightRequest="50" Padding="4">
+                    <Grid ColumnDefinitions="*, *">
+
+                        <Border Grid.Column="0" StrokeShape="RoundRectangle 10" Padding="0">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SwitchToLoginCommand}"/>
+                            </Border.GestureRecognizers>
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsLoginTab}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource CardBg}" />
+                                    <Setter Property="Stroke" Value="{StaticResource PrimaryAccent}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsLoginTab}" Value="False">
+                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                    <Setter Property="Stroke" Value="Transparent" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Label Text="ВХОД" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsLoginTab}" Value="True">
+                                        <Setter Property="TextColor" Value="White" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsLoginTab}" Value="False">
+                                        <Setter Property="TextColor" Value="{StaticResource MutedText}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </Border>
+
+                        <Border Grid.Column="1" StrokeShape="RoundRectangle 10" Padding="0">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SwitchToRegisterCommand}"/>
+                            </Border.GestureRecognizers>
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsRegisterTab}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource CardBg}" />
+                                    <Setter Property="Stroke" Value="{StaticResource PrimaryAccent}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsRegisterTab}" Value="False">
+                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                    <Setter Property="Stroke" Value="Transparent" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Label Text="РЕГИСТРАЦИЯ" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsRegisterTab}" Value="True">
+                                        <Setter Property="TextColor" Value="White" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsRegisterTab}" Value="False">
+                                        <Setter Property="TextColor" Value="{StaticResource MutedText}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </Border>
+
+                    </Grid>
+                </Border>
+
+                <VerticalStackLayout Spacing="16">
+
+                    <Border BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" HeightRequest="60" Padding="16,0">
+                        <Grid ColumnDefinitions="Auto, *">
+                            <Label Grid.Column="0" Text="👤" FontSize="20" TextColor="{StaticResource PrimaryAccent}" VerticalOptions="Center" Margin="0,0,12,0"/>
+                            <Entry Grid.Column="1" Text="{Binding Login}" Placeholder="Ваш логин" PlaceholderColor="{StaticResource MutedText}" TextColor="White" VerticalOptions="Center" BackgroundColor="Transparent"/>
+                        </Grid>
+                    </Border>
+
+                    <Border BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" HeightRequest="60" Padding="16,0">
+                        <Grid ColumnDefinitions="Auto, *, Auto">
+                            <Label Grid.Column="0" Text="🔑" FontSize="20" TextColor="{StaticResource PrimaryAccent}" VerticalOptions="Center" Margin="0,0,12,0"/>
+                            <Entry Grid.Column="1" Text="{Binding Password}" IsPassword="{Binding IsPasswordHidden}" Placeholder="Ваш пароль" PlaceholderColor="{StaticResource MutedText}" TextColor="White" VerticalOptions="Center" BackgroundColor="Transparent"/>
+
+                            <Label Grid.Column="2" Text="{Binding LockIcon}" FontSize="20" VerticalOptions="Center">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding TogglePasswordCommand}"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource DangerRed}" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" IsVisible="{Binding HasError}" Margin="0,-10,0,0"/>
+
+                <Grid Margin="0,10,0,0">
+                    <Button Text="ВОЙТИ" Command="{Binding LoginUserCommand}" BackgroundColor="{StaticResource ActionOrange}" TextColor="White" FontAttributes="Bold" FontSize="16" CornerRadius="12" HeightRequest="60" IsVisible="{Binding IsLoginTab}"/>
+                    <Button Text="ЗАРЕГИСТРИРОВАТЬСЯ" Command="{Binding RegisterUserCommand}" BackgroundColor="{StaticResource ActionOrange}" TextColor="White" FontAttributes="Bold" FontSize="16" CornerRadius="12" HeightRequest="60" IsVisible="{Binding IsRegisterTab}"/>
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DIPLOM.ViewModels"
+             x:Class="DIPLOM.Views.CheckoutPage"
+             x:DataType="vm:CheckoutViewModel"
+             Title="Оформление заказа"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{StaticResource AppBg}">
+
+    <Grid>
+        <Grid RowDefinitions="*, Auto">
+            <ScrollView Grid.Row="0">
+                <VerticalStackLayout Padding="16" Spacing="24">
+
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Способ получения" FontSize="18" FontAttributes="Bold" TextColor="White"/>
+                        <Border BackgroundColor="{StaticResource CardBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="16">
+                            <VerticalStackLayout Spacing="12">
+
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding OpenDeliverySheetCommand}"/>
+                                    </Grid.GestureRecognizers>
+                                    <Label Grid.Column="0" Text="{Binding SelectedPoint}" TextColor="White" FontSize="15" VerticalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="Изменить ➔" TextColor="{StaticResource ActionOrange}" FontAttributes="Bold" FontSize="13" VerticalOptions="Center"/>
+                                </Grid>
+
+                                <BoxView HeightRequest="1" Color="{StaticResource InputBg}"/>
+
+                                <Grid ColumnDefinitions="Auto, *">
+                                    <Label Grid.Column="0" Text="📦" FontSize="18" VerticalOptions="Center" Margin="0,0,10,0"/>
+                                    <VerticalStackLayout Grid.Column="1">
+                                        <Label Text="Ожидается в пункт выдачи" TextColor="{StaticResource MutedText}" FontSize="12"/>
+                                        <Label Text="24 мая - 26 мая" TextColor="#32D74B" FontAttributes="Bold" FontSize="14"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Способ оплаты" FontSize="18" FontAttributes="Bold" TextColor="White"/>
+
+                        <Grid ColumnDefinitions="*, *, *" ColumnSpacing="10">
+                            <Border Grid.Column="0" StrokeShape="RoundRectangle 12" Padding="10">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding SelectedPayment}" Value="Card">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource InputBg}"/>
+                                        <Setter Property="Stroke" Value="{StaticResource ActionOrange}"/>
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding SelectedPayment}" Value="Cash">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource CardBg}"/>
+                                        <Setter Property="Stroke" Value="Transparent"/>
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding SelectedPayment}" Value="SBP">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource CardBg}"/>
+                                        <Setter Property="Stroke" Value="Transparent"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectPaymentCommand}" CommandParameter="Card"/>
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout HorizontalOptions="Center" Spacing="4">
+                                    <Label Text="💳" FontSize="24" HorizontalOptions="Center"/>
+                                    <Label Text="Картой" FontSize="12" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Column="1" StrokeShape="RoundRectangle 12" Padding="10">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding SelectedPayment}" Value="Cash">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource InputBg}"/>
+                                        <Setter Property="Stroke" Value="{StaticResource ActionOrange}"/>
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding SelectedPayment}" Value="Card">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource CardBg}"/>
+                                        <Setter Property="Stroke" Value="Transparent"/>
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding SelectedPayment}" Value="SBP">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource CardBg}"/>
+                                        <Setter Property="Stroke" Value="Transparent"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectPaymentCommand}" CommandParameter="Cash"/>
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout HorizontalOptions="Center" Spacing="4">
+                                    <Label Text="💵" FontSize="24" HorizontalOptions="Center"/>
+                                    <Label Text="Наличные" FontSize="12" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Column="2" StrokeShape="RoundRectangle 12" Padding="10">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding SelectedPayment}" Value="SBP">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource InputBg}"/>
+                                        <Setter Property="Stroke" Value="{StaticResource ActionOrange}"/>
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding SelectedPayment}" Value="Card">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource CardBg}"/>
+                                        <Setter Property="Stroke" Value="Transparent"/>
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Border" Binding="{Binding SelectedPayment}" Value="Cash">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource CardBg}"/>
+                                        <Setter Property="Stroke" Value="Transparent"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectPaymentCommand}" CommandParameter="SBP"/>
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout HorizontalOptions="Center" Spacing="4">
+                                    <Label Text="📱" FontSize="24" HorizontalOptions="Center"/>
+                                    <Label Text="СБП" FontSize="12" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+
+                        <Border BackgroundColor="{StaticResource CardBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="16,12" Margin="0,5,0,0">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                    <Label Text="Оплата при получении" TextColor="White" FontAttributes="Bold" FontSize="14"/>
+                                    <Label Text="Спишем деньги после проверки" TextColor="{StaticResource MutedText}" FontSize="12"/>
+                                </VerticalStackLayout>
+                                <Switch Grid.Column="1" IsToggled="{Binding PayAfterReceipt}" ThumbColor="White" OnColor="{StaticResource ActionOrange}"/>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="10" Margin="0,0,0,30">
+                        <Label Text="Сумма заказа" FontSize="18" FontAttributes="Bold" TextColor="White"/>
+                        <Border BackgroundColor="{StaticResource CardBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="16">
+                            <VerticalStackLayout Spacing="8">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <Label Grid.Column="0" Text="{Binding ItemsCount, StringFormat='Товары ({0} шт)'}" TextColor="{StaticResource MutedText}"/>
+                                    <Label Grid.Column="1" Text="{Binding ItemsTotalPrice, StringFormat='{0:N0} ₽'}" TextColor="White"/>
+                                </Grid>
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <Label Grid.Column="0" Text="Доставка" TextColor="{StaticResource MutedText}"/>
+                                    <Label Grid.Column="1" Text="{Binding DeliveryPrice, StringFormat='{0:N0} ₽'}" TextColor="White"/>
+                                </Grid>
+                                <BoxView HeightRequest="1" Color="{StaticResource InputBg}" Margin="0,5"/>
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <Label Grid.Column="0" Text="Итого без скидок" TextColor="White" FontAttributes="Bold" FontSize="16"/>
+                                    <Label Grid.Column="1" Text="{Binding FinalPrice, StringFormat='{0:N0} ₽'}" TextColor="White" FontAttributes="Bold" FontSize="16"/>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <Border Grid.Row="1" BackgroundColor="{StaticResource CardBg}" Stroke="Transparent" StrokeShape="RoundRectangle 24,24,0,0" Padding="20,16,20,30" Shadow="{Shadow Brush=Black, Offset='0,-5', Opacity=0.3}">
+                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="15">
+                    <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                        <Label Text="{Binding PriceNow, StringFormat='{0:N0} ₽'}" FontSize="24" FontAttributes="Bold" TextColor="White"/>
+                        <Label Text="{Binding PriceLaterText}" TextColor="{StaticResource ActionOrange}" FontSize="12" FontAttributes="Bold"/>
+                        <Label Text="{Binding BottomInfo}" TextColor="{StaticResource MutedText}" FontSize="12"/>
+                    </VerticalStackLayout>
+
+                    <Button Grid.Column="1" Text="Оплатить" Command="{Binding PayCommand}" BackgroundColor="{StaticResource ActionOrange}" TextColor="White" FontAttributes="Bold" FontSize="16" CornerRadius="12" HeightRequest="54" WidthRequest="140"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Grid BackgroundColor="#CC000000" IsVisible="{Binding IsDeliverySheetVisible}">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CloseDeliverySheetCommand}"/>
+            </Grid.GestureRecognizers>
+            <Border BackgroundColor="{StaticResource CardBg}" VerticalOptions="End" StrokeShape="RoundRectangle 24,24,0,0" Padding="20,20,20,40">
+                <VerticalStackLayout Spacing="15">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Grid.Column="0" Text="Пункты выдачи" FontSize="20" FontAttributes="Bold" TextColor="White"/>
+                        <Button Grid.Column="1" Text="✕" FontSize="18" TextColor="{StaticResource MutedText}" BackgroundColor="Transparent" Padding="0" HeightRequest="30" Command="{Binding CloseDeliverySheetCommand}"/>
+                    </Grid>
+
+                    <CollectionView ItemsSource="{Binding DeliveryPoints}" HeightRequest="200">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Border BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="16" Margin="0,0,0,10">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CheckoutViewModel}}, Path=PickPointCommand}" CommandParameter="{Binding .}"/>
+                                    </Border.GestureRecognizers>
+                                    <Label Text="{Binding .}" TextColor="White" FontSize="15" VerticalOptions="Center"/>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <Grid BackgroundColor="{StaticResource AppBg}" IsVisible="{Binding IsSuccessVisible}">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="20">
+                <Border BackgroundColor="#32D74B" Stroke="Transparent" StrokeShape="RoundRectangle 50" HeightRequest="100" WidthRequest="100" HorizontalOptions="Center">
+                    <Label Text="✓" TextColor="White" FontSize="50" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Border>
+                <Label Text="Заказ оформлен!" TextColor="White" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
+                <Label Text="Ожидайте доставку, все чеки отправлены на почту." TextColor="{StaticResource MutedText}" FontSize="14" HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+
+    </Grid>
+</ContentPage>

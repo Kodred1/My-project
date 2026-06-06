@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DIPLOM.ViewModels"
+             x:Class="DIPLOM.Views.LeaveReviewPage"
+             x:DataType="vm:LeaveReviewViewModel"
+             Title="Написать отзыв"
+             BackgroundColor="{StaticResource AppBg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="20">
+
+            <Grid ColumnDefinitions="60, *" ColumnSpacing="12">
+                <Image Grid.Column="0" Source="{Binding ProductToReview.Image}" Aspect="AspectFill" HeightRequest="60" WidthRequest="60" />
+                <Label Grid.Column="1" Text="{Binding ProductToReview.Name}" TextColor="White" FontSize="16" FontAttributes="Bold" VerticalOptions="Center"/>
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="{StaticResource CardBg}"/>
+
+            <VerticalStackLayout Spacing="10" HorizontalOptions="Center" Margin="0,15">
+                <Label Text="{Binding Rating, StringFormat='⭐ {0:F1}'}" FontSize="46" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#FFD700"/>
+                <Slider Minimum="1" Maximum="5" Value="{Binding Rating}" WidthRequest="260" 
+                        MinimumTrackColor="#FFD700" MaximumTrackColor="{StaticResource InputBg}" ThumbColor="#FFD700"
+                        DragCompleted="Slider_DragCompleted"/>
+                <Label Text="Потяните ползунок для выставления оценки (доступны половинки)" FontSize="11" TextColor="{StaticResource MutedText}" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <Label Text="Ваш комментарий" TextColor="White" FontAttributes="Bold" FontSize="16"/>
+            <Border BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="12">
+                <Editor Text="{Binding ReviewText}" Placeholder="Расскажите о качестве товара, доставке..." 
+                        PlaceholderColor="{StaticResource MutedText}" TextColor="White" HeightRequest="140" BackgroundColor="Transparent"/>
+            </Border>
+
+            <Button Text="Опубликовать отзыв" Command="{Binding SubmitReviewCommand}"
+                    BackgroundColor="{StaticResource ActionOrange}" TextColor="White" FontAttributes="Bold" FontSize="16" HeightRequest="54" CornerRadius="12" Margin="0,15,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

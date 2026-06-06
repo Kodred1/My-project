@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DIPLOM.ViewModels"
+             x:Class="DIPLOM.Views.AdminAddProductPage"
+             x:DataType="vm:AdminAddProductViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource AppBg}">
+
+    <Grid>
+        <!-- ОСНОВНОЙ КОНТЕНТ ФОРМЫ -->
+        <Grid RowDefinitions="Auto, *, Auto">
+
+            <!-- ШАПКА -->
+            <Grid Grid.Row="0" Padding="16, 10, 20, 10" ColumnDefinitions="Auto, *">
+                <Border Grid.Column="0" WidthRequest="44" HeightRequest="44" StrokeShape="RoundRectangle 22" BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" VerticalOptions="Center">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoBack_Clicked" />
+                    </Border.GestureRecognizers>
+                    <Label Text="❮" FontSize="20" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" Margin="0,0,2,0"/>
+                </Border>
+                <Label Grid.Column="1" Text="ДОБАВЛЕНИЕ ТОВАРА" FontFamily="System" FontAttributes="Bold" FontSize="16" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" CharacterSpacing="2" Margin="-44,0,0,0"/>
+            </Grid>
+
+            <!-- ФОРМА ВВОДА -->
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="16,10,16,30" Spacing="16">
+
+                    <!-- Название -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Название товара *" TextColor="{StaticResource MutedText}" FontSize="12" FontAttributes="Bold" Margin="4,0,0,0"/>
+                        <Border BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" HeightRequest="54" Padding="16,0">
+                            <Grid ColumnDefinitions="Auto, *">
+                                
+                                <Entry Grid.Column="1" Text="{Binding Name}" Placeholder="Например: Воблер Rapala" PlaceholderColor="#505560" TextColor="White" BackgroundColor="Transparent" VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- КНОПКА ОТКРЫТИЯ КАТЕГОРИИ -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Категория *" TextColor="{StaticResource MutedText}" FontSize="12" FontAttributes="Bold" Margin="4,0,0,0"/>
+                        <Border BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" HeightRequest="54" Padding="16,0">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ShowCategoryPickerCommand}"/>
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="Auto, *, Auto">
+                              
+
+                                <Label Grid.Column="1" Text="{Binding SelectedCategory}" VerticalOptions="Center">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding SelectedCategory}" Value="{x:Null}">
+                                            <Setter Property="Text" Value="Выберите категорию..." />
+                                            <Setter Property="TextColor" Value="#505560" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label" Binding="{Binding SelectedCategory}" Value="">
+                                            <Setter Property="Text" Value="Выберите категорию..." />
+                                            <Setter Property="TextColor" Value="#505560" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                    <Label.TextColor>White</Label.TextColor>
+                                </Label>
+
+                                <Label Grid.Column="2" Text="▼" TextColor="{StaticResource MutedText}" FontSize="12" VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                        <!-- Цена -->
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="Цена (₽) *" TextColor="{StaticResource MutedText}" FontSize="12" FontAttributes="Bold" Margin="4,0,0,0"/>
+                            <Border BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" HeightRequest="54" Padding="16,0">
+                                <Entry Text="{Binding PriceText}" Keyboard="Numeric" Placeholder="0" PlaceholderColor="#505560" TextColor="White" BackgroundColor="Transparent" VerticalOptions="Center"/>
+                            </Border>
+                        </VerticalStackLayout>
+                        <!-- Количество -->
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Кол-во на складе" TextColor="{StaticResource MutedText}" FontSize="12" FontAttributes="Bold" Margin="4,0,0,0"/>
+                            <Border BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" HeightRequest="54" Padding="16,0">
+                                <Entry Text="{Binding QuantityText}" Keyboard="Numeric" Placeholder="1" PlaceholderColor="#505560" TextColor="White" BackgroundColor="Transparent" VerticalOptions="Center"/>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- URL Картинки -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Ссылка на фото (URL)" TextColor="{StaticResource MutedText}" FontSize="12" FontAttributes="Bold" Margin="4,0,0,0"/>
+                        <Border BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" HeightRequest="54" Padding="16,0">
+                            <Entry Text="{Binding ImageUrl}" Placeholder="https://..." PlaceholderColor="#505560" TextColor="White" BackgroundColor="Transparent" VerticalOptions="Center"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Описание -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Описание товара" TextColor="{StaticResource MutedText}" FontSize="12" FontAttributes="Bold" Margin="4,0,0,0"/>
+                        <Border BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" HeightRequest="120" Padding="16,8">
+                            <Editor Text="{Binding Description}" Placeholder="Укажите характеристики..." PlaceholderColor="#505560" TextColor="White" BackgroundColor="Transparent" AutoSize="Disabled"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource DangerRed}" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" IsVisible="{Binding HasError}" Margin="0,10,0,0"/>
+
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <!-- КНОПКА СОХРАНИТЬ -->
+            <Border Grid.Row="2" BackgroundColor="{StaticResource CardBg}" Stroke="Transparent" StrokeShape="RoundRectangle 24,24,0,0" Padding="24,20,24,32">
+                <Button Text="СОХРАНИТЬ ТОВАР" Command="{Binding SaveProductCommand}" BackgroundColor="{StaticResource ActionOrange}" TextColor="White" FontAttributes="Bold" FontSize="16" CornerRadius="12" HeightRequest="56"/>
+            </Border>
+        </Grid>
+
+        <!-- ==================================================================== -->
+        <!-- 📢 КАСТОМНАЯ ТЕМНАЯ ШТОРКА (По умолчанию СКРЫТА) -->
+        <!-- ==================================================================== -->
+        <!-- FallbackValue=False гарантирует, что она не выпрыгнет при ошибке привязки -->
+        <Grid BackgroundColor="#D9000000" IsVisible="{Binding IsCategoryPickerVisible, FallbackValue=False}">
+
+            <!-- Клик по темному фону закрывает шторку -->
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CloseCategoryPickerCommand}"/>
+            </Grid.GestureRecognizers>
+
+            <Border BackgroundColor="{StaticResource CardBg}" Stroke="Transparent" VerticalOptions="End" StrokeShape="RoundRectangle 24,24,0,0" Padding="0,24,0,40">
+                <!-- Блокируем закрытие, если юзер кликает внутри самой плашки -->
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Grid ColumnDefinitions="*, Auto" Padding="24,0,24,8">
+                        <Label Grid.Column="0" Text="Выберите категорию" FontSize="20" FontAttributes="Bold" TextColor="White" VerticalOptions="Center"/>
+                        <Button Grid.Column="1" Text="✕" FontSize="20" TextColor="{StaticResource MutedText}" BackgroundColor="Transparent" Padding="0" HeightRequest="30" Command="{Binding CloseCategoryPickerCommand}" VerticalOptions="Center"/>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{StaticResource InputBg}" Margin="0,0,0,8"/>
+
+                    <ScrollView MaximumHeightRequest="400" Padding="24,0">
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding CategoryList}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <Grid BackgroundColor="Transparent" Padding="0,14">
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminAddProductViewModel}}, Path=SelectCategoryCommand}" CommandParameter="{Binding .}"/>
+                                        </Grid.GestureRecognizers>
+
+                                        <Label Text="{Binding .}" FontSize="16" FontAttributes="Bold">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminAddProductViewModel}}, Path=SelectedCategory}" Value="{Binding .}">
+                                                    <Setter Property="TextColor" Value="{StaticResource PrimaryAccent}" />
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminAddProductViewModel}}, Path=SelectedCategory}" Value="">
+                                                    <Setter Property="TextColor" Value="White" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                            <Label.TextColor>White</Label.TextColor>
+                                        </Label>
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </ScrollView>
+
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentPage>

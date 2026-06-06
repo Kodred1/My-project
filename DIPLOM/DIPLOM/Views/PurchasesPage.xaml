@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DIPLOM.ViewModels"
+             xmlns:models="clr-namespace:DIPLOM.Models"
+             x:Class="DIPLOM.Views.PurchasesPage"
+             x:DataType="vm:PurchasesViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource AppBg}">
+
+    <Grid>
+        <!-- 📢 УБРАЛ ScrollView ЧТОБЫ СПИСОК НЕ СХЛОПЫВАЛСЯ В НОЛЬ -->
+        <Grid RowDefinitions="Auto, *">
+
+            <!-- ШАПКА -->
+            <Grid Grid.Row="0" Padding="16, 10, 20, 10" ColumnDefinitions="Auto, *">
+                <Border Grid.Column="0" WidthRequest="44" HeightRequest="44" StrokeShape="RoundRectangle 22" BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" VerticalOptions="Center">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoBack_Tapped" />
+                    </Border.GestureRecognizers>
+                    <Label Text="❮" FontSize="20" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" Margin="0,0,2,0"/>
+                </Border>
+                <Label Grid.Column="1" Text="МОИ ЗАКАЗЫ" FontFamily="System" FontAttributes="Bold" FontSize="18" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" CharacterSpacing="2" Margin="-44,0,0,0"/>
+            </Grid>
+
+            <!-- СПИСОК ЗАКАЗОВ -->
+            <CollectionView Grid.Row="1" ItemsSource="{Binding Orders}" Margin="16,10,16,0">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Margin="0,150,0,0">
+                        <Label Text="У вас пока нет заказов" TextColor="{StaticResource MutedText}" FontSize="16" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Order">
+                        <Border BackgroundColor="{StaticResource CardBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="16" Margin="0,0,0,16">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PurchasesViewModel}}, Path=OpenRouteCommand}" CommandParameter="{Binding .}"/>
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="25, 80, *" ColumnSpacing="12">
+                                <Label Grid.Column="0" Text="{Binding DisplayOrderNumber}" TextColor="{StaticResource MutedText}" FontSize="12" Rotation="-90" VerticalOptions="Center" HorizontalOptions="Center" WidthRequest="100"/>
+
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="6">
+                                    <Border StrokeShape="RoundRectangle 8" Stroke="Transparent" HeightRequest="60">
+                                        <Image Source="{Binding FirstImageUrl}" Aspect="AspectFill" />
+                                    </Border>
+                                    <Label Text="{Binding ItemsCount, StringFormat='{0} товара'}" TextColor="{StaticResource MutedText}" FontSize="12" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Spacing="6">
+                                    <Label Text="{Binding FirstProductName}" TextColor="White" FontSize="14" FontAttributes="Bold" LineBreakMode="TailTruncation" MaxLines="2"/>
+                                    <Label Text="{Binding TotalAmount, StringFormat='{0:N0} ₽'}" TextColor="{StaticResource PrimaryAccent}" FontSize="18" FontAttributes="Bold"/>
+                                    <Border BackgroundColor="{Binding StatusColor}" Stroke="Transparent" StrokeShape="RoundRectangle 6" Padding="8,4" HorizontalOptions="Start">
+                                        <Label Text="{Binding Status.Name}" TextColor="White" FontSize="11" FontAttributes="Bold"/>
+                                    </Border>
+                                    <Label Text="{Binding DeliveryDateText}" TextColor="{StaticResource MutedText}" FontSize="12" LineBreakMode="WordWrap"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <!-- МОДАЛЬНОЕ ОКНО С МАРШРУТОМ -->
+        <Grid BackgroundColor="#D9000000" IsVisible="{Binding IsRouteSheetVisible}">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CloseRouteCommand}"/>
+            </Grid.GestureRecognizers>
+
+            <Border BackgroundColor="{StaticResource CardBg}" Stroke="Transparent" VerticalOptions="End" StrokeShape="RoundRectangle 24,24,0,0" Padding="24,24,24,40">
+                <VerticalStackLayout Spacing="24">
+
+                    <Grid ColumnDefinitions="*, Auto">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Маршрут заказа" FontSize="22" FontAttributes="Bold" TextColor="White"/>
+                            <Label Text="{Binding SelectedOrder.DisplayOrderNumber}" TextColor="{StaticResource MutedText}" FontSize="14"/>
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" Text="✕" FontSize="20" TextColor="{StaticResource MutedText}" BackgroundColor="Transparent" Padding="0" HeightRequest="30" Command="{Binding CloseRouteCommand}" VerticalOptions="Start"/>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="40, *" RowDefinitions="Auto, Auto, Auto, Auto, Auto" RowSpacing="0" Margin="0,10,0,0">
+                        <!-- ШАГ 1: Акцентный -->
+                        <Border Grid.Row="0" Grid.Column="0" HeightRequest="20" WidthRequest="20" StrokeShape="RoundRectangle 10" BackgroundColor="{Binding SelectedOrder.Step1Color}" Stroke="#4073A5A5" StrokeThickness="4" HorizontalOptions="Center" VerticalOptions="Start" Margin="0,2,0,0"/>
+                        <BoxView Grid.Row="0" Grid.Column="0" WidthRequest="2" Color="{Binding SelectedOrder.Step2Color}" HorizontalOptions="Center" VerticalOptions="Fill" Margin="0,22,0,0"/>
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="1" Margin="0,0,0,24" Spacing="2">
+                            <Label Text="Оформлен" TextColor="White" FontAttributes="Bold" FontSize="16"/>
+                            <Label Text="Продавец собирает заказ" TextColor="{StaticResource MutedText}" FontSize="13"/>
+                        </VerticalStackLayout>
+
+                        <!-- ШАГ 2 -->
+                        <Border Grid.Row="1" Grid.Column="0" HeightRequest="14" WidthRequest="14" StrokeShape="RoundRectangle 7" BackgroundColor="{Binding SelectedOrder.Step2Color}" Stroke="Transparent" HorizontalOptions="Center" VerticalOptions="Start" Margin="0,5,0,0"/>
+                        <BoxView Grid.Row="1" Grid.Column="0" WidthRequest="2" Color="{Binding SelectedOrder.Step3Color}" HorizontalOptions="Center" VerticalOptions="Fill" Margin="0,19,0,0"/>
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="1" Margin="0,0,0,24" Spacing="2">
+                            <Label Text="Сборка на складе" TextColor="White" FontAttributes="Bold" FontSize="16"/>
+                            <Label Text="Комплектуем ваши снасти" TextColor="{StaticResource MutedText}" FontSize="13"/>
+                        </VerticalStackLayout>
+
+                        <!-- ШАГ 3 -->
+                        <Border Grid.Row="2" Grid.Column="0" HeightRequest="14" WidthRequest="14" StrokeShape="RoundRectangle 7" BackgroundColor="{Binding SelectedOrder.Step3Color}" Stroke="Transparent" HorizontalOptions="Center" VerticalOptions="Start" Margin="0,5,0,0"/>
+                        <BoxView Grid.Row="2" Grid.Column="0" WidthRequest="2" Color="{Binding SelectedOrder.Step4Color}" HorizontalOptions="Center" VerticalOptions="Fill" Margin="0,19,0,0"/>
+                        <VerticalStackLayout Grid.Row="2" Grid.Column="1" Margin="0,0,0,24" Spacing="2">
+                            <Label Text="Передан в доставку" TextColor="White" FontAttributes="Bold" FontSize="16"/>
+                            <Label Text="Едет в сортировочный центр" TextColor="{StaticResource MutedText}" FontSize="13"/>
+                        </VerticalStackLayout>
+
+                        <!-- ШАГ 4 -->
+                        <Border Grid.Row="3" Grid.Column="0" HeightRequest="14" WidthRequest="14" StrokeShape="RoundRectangle 7" BackgroundColor="{Binding SelectedOrder.Step4Color}" Stroke="Transparent" HorizontalOptions="Center" VerticalOptions="Start" Margin="0,5,0,0"/>
+                        <BoxView Grid.Row="3" Grid.Column="0" WidthRequest="2" Color="{Binding SelectedOrder.Step5Color}" HorizontalOptions="Center" VerticalOptions="Fill" Margin="0,19,0,0"/>
+                        <VerticalStackLayout Grid.Row="3" Grid.Column="1" Margin="0,0,0,24" Spacing="2">
+                            <Label Text="В сортировочном центре" TextColor="White" FontAttributes="Bold" FontSize="16"/>
+                        </VerticalStackLayout>
+
+                        <!-- ШАГ 5 -->
+                        <Border Grid.Row="4" Grid.Column="0" HeightRequest="14" WidthRequest="14" StrokeShape="RoundRectangle 7" BackgroundColor="{Binding SelectedOrder.Step5Color}" Stroke="Transparent" HorizontalOptions="Center" VerticalOptions="Start" Margin="0,5,0,0"/>
+                        <VerticalStackLayout Grid.Row="4" Grid.Column="1" Margin="0,0,0,10" Spacing="2">
+                            <Label Text="В пункте выдачи" TextColor="White" FontAttributes="Bold" FontSize="16"/>
+                            <Label Text="{Binding SelectedOrder.DeliveryAddress}" TextColor="{StaticResource MutedText}" FontSize="13"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

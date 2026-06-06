@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DIPLOM.ViewModels"
+             xmlns:models="clr-namespace:DIPLOM.Models"
+             x:Class="DIPLOM.Views.AdminModerateReviewsPage"
+             x:DataType="vm:AdminModerateReviewsViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource AppBg}">
+
+    <Grid RowDefinitions="*, Auto">
+        <Grid Grid.Row="0" RowDefinitions="Auto, *">
+
+            <Grid Grid.Row="0" Padding="16, 10, 20, 10" ColumnDefinitions="Auto, *">
+                <Border Grid.Column="0" WidthRequest="44" HeightRequest="44" StrokeShape="RoundRectangle 22" BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" VerticalOptions="Center">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoBack_Clicked" />
+                    </Border.GestureRecognizers>
+                    <Label Text="❮" FontSize="20" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" Margin="0,0,2,0"/>
+                </Border>
+                <Label Grid.Column="1" Text="МОДЕРАЦИЯ ОТЗЫВОВ" FontFamily="System" FontAttributes="Bold" FontSize="16" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" CharacterSpacing="2" Margin="-44,0,0,0"/>
+            </Grid>
+
+            <RefreshView Grid.Row="1" Command="{Binding LoadReviewsCommand}" IsRefreshing="{Binding IsRefreshing}">
+                <CollectionView ItemsSource="{Binding ReviewsList}" Margin="0,10,0,0">
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="15" Margin="0,100,0,0">
+                            <Label Text="⭐" FontSize="64" HorizontalOptions="Center"/>
+                            <Label Text="Отзывов пока нет" TextColor="White" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Review">
+                            <Border Margin="16,8" BackgroundColor="{StaticResource CardBg}" Stroke="{StaticResource InputBg}" StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="16">
+                                <VerticalStackLayout Spacing="12">
+
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <HorizontalStackLayout Grid.Column="0" Spacing="8">
+                                            <Label Text="👤" FontSize="16" VerticalOptions="Center"/>
+                                            <Label Text="{Binding UserName, FallbackValue='Покупатель'}" TextColor="White" FontSize="15" FontAttributes="Bold" VerticalOptions="Center"/>
+                                        </HorizontalStackLayout>
+                                        <Label Grid.Column="1" Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}" TextColor="{StaticResource MutedText}" FontSize="12" VerticalOptions="Center"/>
+                                    </Grid>
+
+                                    <HorizontalStackLayout Spacing="2">
+                                        <Label Text="★" FontSize="18" TextColor="{StaticResource ActionOrange}" />
+
+                                        <Label Text="★" FontSize="18" TextColor="{StaticResource ActionOrange}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Rating}" Value="1">
+                                                    <Setter Property="TextColor" Value="#505560"/>
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+
+                                        <Label Text="★" FontSize="18" TextColor="{StaticResource ActionOrange}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Rating}" Value="1">
+                                                    <Setter Property="TextColor" Value="#505560"/>
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Rating}" Value="2">
+                                                    <Setter Property="TextColor" Value="#505560"/>
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+
+                                        <Label Text="★" FontSize="18" TextColor="{StaticResource ActionOrange}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Rating}" Value="1">
+                                                    <Setter Property="TextColor" Value="#505560"/>
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Rating}" Value="2">
+                                                    <Setter Property="TextColor" Value="#505560"/>
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Rating}" Value="3">
+                                                    <Setter Property="TextColor" Value="#505560"/>
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+
+                                        <Label Text="★" FontSize="18" TextColor="{StaticResource ActionOrange}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Rating}" Value="1">
+                                                    <Setter Property="TextColor" Value="#505560"/>
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Rating}" Value="2">
+                                                    <Setter Property="TextColor" Value="#505560"/>
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Rating}" Value="3">
+                                                    <Setter Property="TextColor" Value="#505560"/>
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Rating}" Value="4">
+                                                    <Setter Property="TextColor" Value="#505560"/>
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </HorizontalStackLayout>
+
+                                    <Label Text="{Binding Text}" TextColor="White" FontSize="14" LineBreakMode="WordWrap"/>
+
+                                    <VerticalStackLayout Spacing="6" Margin="0,0,0,8">
+                                        <VerticalStackLayout.Triggers>
+                                            <DataTrigger TargetType="VerticalStackLayout" Binding="{Binding AdminAnswer}" Value="{x:Null}">
+                                                <Setter Property="IsVisible" Value="False"/>
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="VerticalStackLayout" Binding="{Binding AdminAnswer}" Value="">
+                                                <Setter Property="IsVisible" Value="False"/>
+                                            </DataTrigger>
+                                        </VerticalStackLayout.Triggers>
+
+                                        <HorizontalStackLayout Spacing="8">
+                                            <Label Text="✓" FontSize="14" TextColor="{StaticResource PrimaryAccent}" FontAttributes="Bold"/>
+                                            <Label Text="ОТВЕТ МАГАЗИНА" TextColor="{StaticResource PrimaryAccent}" FontSize="11" FontAttributes="Bold" CharacterSpacing="1"/>
+                                        </HorizontalStackLayout>
+                                        <Border BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 8" Padding="12">
+                                            <Label Text="{Binding AdminAnswer}" TextColor="{StaticResource MutedText}" FontSize="13" LineBreakMode="WordWrap"/>
+                                        </Border>
+                                    </VerticalStackLayout>
+
+                                    <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                                        <Button Grid.Column="0" Text="🛑  УДАЛИТЬ" 
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminModerateReviewsViewModel}}, Path=OpenModerationSheetCommand}" 
+                                                CommandParameter="{Binding .}" 
+                                                BackgroundColor="{StaticResource InputBg}" 
+                                                TextColor="{StaticResource DangerRed}" FontAttributes="Bold" FontSize="12" CornerRadius="10" HeightRequest="46"/>
+
+                                        <Button Grid.Column="1" Text="✍️  ОТВЕТИТЬ" 
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminModerateReviewsViewModel}}, Path=OpenAnswerSheetCommand}" 
+                                                CommandParameter="{Binding .}" 
+                                                BackgroundColor="{StaticResource ActionOrange}" 
+                                                TextColor="White" FontAttributes="Bold" FontSize="12" CornerRadius="10" HeightRequest="46" />
+                                    </Grid>
+
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+        </Grid>
+
+        <Grid Grid.RowSpan="2" BackgroundColor="#BF000000" IsVisible="{Binding IsAnswerSheetVisible, FallbackValue=False}">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CloseAnswerSheetCommand}"/>
+            </Grid.GestureRecognizers>
+
+            <Border BackgroundColor="{StaticResource CardBg}" Stroke="Transparent" VerticalOptions="End" StrokeShape="RoundRectangle 24,24,0,0" Padding="24,24,24,40">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+
+                <VerticalStackLayout Spacing="16">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Grid.Column="0" Text="✍️ Ответ на отзыв" FontSize="18" FontAttributes="Bold" TextColor="White" VerticalOptions="Center"/>
+                        <Button Grid.Column="1" Text="✕" FontSize="20" TextColor="{StaticResource MutedText}" BackgroundColor="Transparent" Padding="0" HeightRequest="30" Command="{Binding CloseAnswerSheetCommand}" VerticalOptions="Center"/>
+                    </Grid>
+
+                    <Border BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" HeightRequest="150" Padding="16,10">
+                        <Editor Text="{Binding AnswerInput}" Placeholder="Спасибо за отзыв!..." PlaceholderColor="#505560" TextColor="White" BackgroundColor="Transparent"/>
+                    </Border>
+
+                    <Button Text="ОТПРАВИТЬ ОТВЕТ" Command="{Binding SubmitAnswerCommand}" BackgroundColor="{StaticResource ActionOrange}" TextColor="White" FontAttributes="Bold" FontSize="16" CornerRadius="12" HeightRequest="56"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <Grid Grid.RowSpan="2" BackgroundColor="#BF000000" IsVisible="{Binding IsModerationSheetVisible, FallbackValue=False}">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CloseModerationSheetCommand}"/>
+            </Grid.GestureRecognizers>
+
+            <Border BackgroundColor="{StaticResource CardBg}" Stroke="Transparent" VerticalOptions="End" StrokeShape="RoundRectangle 24,24,0,0" Padding="24,24,24,40">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+
+                <VerticalStackLayout Spacing="20">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Grid.Column="0" Text="🛑 УДАЛЕНИЕ ОТЗЫВА" FontSize="18" FontAttributes="Bold" TextColor="White" VerticalOptions="Center"/>
+                        <Button Grid.Column="1" Text="✕" FontSize="20" TextColor="{StaticResource MutedText}" BackgroundColor="Transparent" Padding="0" HeightRequest="30" Command="{Binding CloseModerationSheetCommand}" VerticalOptions="Center"/>
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Укажите причину удаления:" TextColor="{StaticResource MutedText}" FontSize="13" FontAttributes="Bold" Margin="4,0,0,0"/>
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding ModerationReasons}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ModerationReasonModel">
+                                    <Border Margin="0,4" BackgroundColor="{StaticResource InputBg}" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="16,14">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminModerateReviewsViewModel}}, Path=SelectModerationReasonCommand}" CommandParameter="{Binding .}"/>
+                                        </Border.GestureRecognizers>
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                                <Setter Property="Stroke" Value="{StaticResource DangerRed}" />
+                                                <Setter Property="StrokeThickness" Value="1.5" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Grid ColumnDefinitions="Auto, *">
+                                            <Border Grid.Column="0" WidthRequest="20" HeightRequest="20" StrokeShape="RoundRectangle 10" Stroke="{StaticResource MutedText}" StrokeThickness="1.5" BackgroundColor="Transparent" VerticalOptions="Center" Margin="0,0,12,0">
+                                                <Border.Triggers>
+                                                    <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                                        <Setter Property="Stroke" Value="{StaticResource DangerRed}" />
+                                                        <Setter Property="StrokeThickness" Value="2" />
+                                                    </DataTrigger>
+                                                </Border.Triggers>
+                                                <Ellipse WidthRequest="10" HeightRequest="10" Fill="{StaticResource DangerRed}" HorizontalOptions="Center" VerticalOptions="Center" IsVisible="{Binding IsSelected}" />
+                                            </Border>
+                                            <Label Grid.Column="1" Text="{Binding Text}" TextColor="White" FontSize="15" FontAttributes="Bold" VerticalOptions="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+
+                    <Button Text="ПОДТВЕРДИТЬ УДАЛЕНИЕ" Command="{Binding ConfirmModerationCommand}" BackgroundColor="{StaticResource DangerRed}" TextColor="White" FontAttributes="Bold" FontSize="16" CornerRadius="12" HeightRequest="56" Margin="0,10,0,0"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentPage>
